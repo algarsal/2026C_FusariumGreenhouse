@@ -16,6 +16,7 @@ library(emmeans)       # marginal means, contrasts, trends
 library(multcomp)      # cld(): compact letter display
 library(ggpubr)        # stat_pvalue_manual(), get_legend(), ggarrange()
 library(writexl)       # write_xlsx(): save tables to Excel
+# ggthemes must also be installed (used inside theme_Publication below)
 
 # Set global options
 my_pal = c("#386cb0","#fdb462","#7fc97f","#ef3b2c","#662506","#a6cee3","#fb9a99","#984ea3","#ffff33")
@@ -27,14 +28,35 @@ theme_set(theme_bw(base_size=14) + theme(strip.background = element_blank()))
 # Folder for saved tables and figures (write_xlsx and ggsave cannot create it)
 dir.create("results", showWarnings = FALSE)
 
-# Stand-in for the original author's custom publication theme:
-# white background, black axes, no grid lines, legend at the bottom
-theme_Publication <- function(base_size = 14) {
-  theme_bw(base_size = base_size) +
-    theme(panel.grid = element_blank(),
-          panel.border = element_blank(),
-          axis.line = element_line(colour = "black"),
-          legend.position = "bottom")
+# Simon's publication theme. It was never in his script: it only existed in
+# his saved R workspace (.RData), which is why the original script fails in a
+# fresh session. Recovered from that workspace; the only change is
+# legend.margin -> legend.spacing, which current ggplot2 requires.
+# Needs the ggthemes package (theme_foundation).
+theme_Publication <- function(base_size = 12, base_family = "Arial") {
+  (ggthemes::theme_foundation(base_size = base_size, base_family = base_family) +
+     theme(plot.title = element_text(face = "bold", size = rel(1.2), hjust = 0.5),
+           text = element_text(),
+           panel.background = element_rect(colour = NA),
+           plot.background = element_rect(colour = NA),
+           panel.border = element_rect(colour = NA),
+           axis.title = element_text(face = "bold", size = rel(1)),
+           axis.title.y = element_text(angle = 90, vjust = 2),
+           axis.title.x = element_text(vjust = -0.2),
+           axis.text = element_text(),
+           axis.line = element_line(colour = "black"),
+           axis.ticks = element_line(),
+           panel.grid.major = element_blank(),
+           panel.grid.minor = element_blank(),
+           legend.key = element_rect(colour = NA),
+           legend.position = "right",
+           legend.direction = "vertical",
+           legend.key.size = unit(0.2, "cm"),
+           legend.spacing = unit(0.5, "cm"),
+           legend.justification = "center",
+           plot.margin = unit(c(10, 5, 5, 5), "mm"),
+           strip.background = element_rect(colour = "#f0f0f0", fill = "#f0f0f0"),
+           strip.text = element_text(face = "bold")))
 }
 
 # Turns significance stars into the labels used on the bar plots
