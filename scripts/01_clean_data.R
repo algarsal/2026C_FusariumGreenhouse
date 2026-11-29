@@ -8,6 +8,12 @@
 # at the start of CSV files, which can break the first column name.
 raw <- read.csv("data/raw/Foa4_gh_data.csv", fileEncoding = "UTF-8-BOM")
 
+# Correction of a recording error in the raw file (the raw file itself is never
+# edited): plant R26 of inoculated Italian parsley is recorded at position 6 of
+# block 4, but position 6 is already taken by R24 and position 8 is empty.
+fix <- raw$PlantVarTreat == "Parsley_Italian_KX31-inoculated" & raw$Rep == "R26"
+raw$Rep.1[fix] <- 8
+
 # Keep the columns we need, with clear names and units.
 # - The file has two columns called "Rep"; R renames the second "Rep.1".
 #   Rep = plant number in its group (R1-R26), Rep.1 = position in the block.
@@ -36,7 +42,8 @@ clean$dead <- clean$height_final_cm == 0 & clean$total_weight_g == 0
 stopifnot(
   nrow(clean) == 208,                                   # all plants kept
   all(table(clean$variety, clean$treatment) == 26),     # 26 plants per group
-  !any(duplicated(clean[, c("variety", "treatment", "plant_no")]))   # one row per plant
+  !any(duplicated(clean[, c("variety", "treatment", "plant_no")])),  # one row per plant
+  !any(duplicated(clean[, c("variety", "treatment", "block", "position")]))  # one plant per position
 )
 
 # Save (row.names = FALSE leaves out R's row numbers).

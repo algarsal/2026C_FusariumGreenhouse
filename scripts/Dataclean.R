@@ -1,5 +1,5 @@
 
-F1 <- read.csv("data/foa4_gh_data (1).csv", row.names = NULL)
+F1 <- read.csv("data/raw/Foa4_gh_data.csv", row.names = NULL)
 
 F1 <- F1[-c(7, 12)]
 

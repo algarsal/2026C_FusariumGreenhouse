@@ -61,3 +61,7 @@ rsconnect/
 *_files
 
 .DS_Store
+
+# Project: derived data and large outputs
+data/fusarium.Rdata
+*.tiff
