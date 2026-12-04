@@ -26,14 +26,14 @@
   </clipPath>
 </defs>
 <g clip-path='url(#cpMC4wMHw2NzIuMDB8MC4wMHw1MDQuMDA=)'>
-<rect x='286.70' y='228.95' width='98.60' height='46.09' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
-<text x='292.68' y='244.51' style='font-size: 12.00px; font-family: "Arial";' textLength='60.23px' lengthAdjust='spacingAndGlyphs'>Treatments</text>
-<rect x='292.68' y='251.47' width='5.67' height='8.80' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
-<rect x='293.45' y='252.24' width='4.12' height='7.25' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D3D3D3;' />
-<rect x='292.68' y='260.27' width='5.67' height='8.80' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
-<rect x='293.45' y='261.04' width='4.12' height='7.25' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #000000;' />
-<text x='304.32' y='259.30' style='font-size: 9.60px; font-family: "Arial";' textLength='70.34px' lengthAdjust='spacingAndGlyphs'>KX31-inoculated</text>
-<text x='304.32' y='268.10' style='font-size: 9.60px; font-family: "Arial";' textLength='30.89px' lengthAdjust='spacingAndGlyphs'>Control</text>
+<rect x='286.26' y='228.03' width='99.48' height='47.95' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<text x='292.24' y='243.93' style='font-size: 12.00px; font-family: "Arial";' textLength='60.23px' lengthAdjust='spacingAndGlyphs'>Treatments</text>
+<rect x='292.24' y='251.24' width='5.67' height='9.38' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='293.01' y='252.01' width='4.12' height='7.83' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D3D3D3;' />
+<rect x='292.24' y='260.62' width='5.67' height='9.38' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='293.01' y='261.39' width='4.12' height='7.83' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #000000;' />
+<text x='303.88' y='259.36' style='font-size: 9.60px; font-family: "Arial";' textLength='70.34px' lengthAdjust='spacingAndGlyphs'>KX31-inoculated</text>
+<text x='303.88' y='268.74' style='font-size: 9.60px; font-family: "Arial";' textLength='30.89px' lengthAdjust='spacingAndGlyphs'>Control</text>
 </g>
 </g>
 </svg>

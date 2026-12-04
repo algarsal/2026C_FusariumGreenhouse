@@ -16,8 +16,9 @@ Same data, same responses and the same boxplots. Changes:
 3.  **Assumptions:** residual plots are shown *and* discussed, with Shapiro-Wilk (normality) and Bartlett (equal variances).
 4.  **Robustness check:** a Wilcoxon test per variety, which needs neither assumption.
 5.  **Effect size as % of control**, so large and small plants are compared fairly.
-6.  **Discoloration:** varieties compared among inoculated plants only, since controls are almost all 0%.
-7.  The legend now matches the box colours; missing values are reported.
+6.  **Transformation check:** a log(y + 1) model and a survivors-only model test whether the assumption problems can be fixed, and why not.
+7.  **Discoloration:** varieties compared among inoculated plants only, since controls are almost all 0%.
+8.  The legend now matches the box colours; missing values are reported.
 
 All numbers in the text are calculated by the code (inline R), so they update if the data change.
 
@@ -221,10 +222,64 @@ tk <- tk_d$Variety[, "p adj"]; pw <- pw_d$p.value
 
 Discoloration differed between the inoculated varieties (ANOVA p `r fmt_p(anova_d[[1]]["Variety", "Pr(>F)"])`; Kruskal-Wallis p `r fmt_p(kw_d$p.value)`). Both tests agree on three points: Italian parsley had less discoloration than C26, C42 and Curly (Tukey p `r fmt_max(tk[c("Italian-C26", "Italian-C42", "Italian-Curly")])`; Wilcoxon p `r fmt_max(pw["Italian", ])`); C26 and C42 did not differ (Tukey p `r fmt_p(tk["C42-C26"])`, Wilcoxon p `r fmt_p(pw["C42", "C26"])`); and Curly did not clearly differ from either celery cultivar (Tukey p `r fmt_min(tk[c("Curly-C26", "Curly-C42")])`; Wilcoxon p `r fmt_p(min(pw["Curly", c("C26", "C42")]))`). Curly's mean sits between its two clusters, so the boxplot is the best summary for that group.
 
+## Can a transformation fix the assumptions?
+
+The growth models above all fail the assumption checks. A common remedy is to analyse `log(y + 1)` instead of `y`: the log shrinks large values more than small ones, which often evens out the spread between big and small plants. (We add 1 because the log of 0 does not exist.) We refit the same `Treatment * Variety + Block` model three ways and compare the checks:
+
+1.  original scale (as above);
+2.  `log(y + 1)`, all plants;
+3.  `log(y + 1)`, **survivors only** (plants with a value above 0), to see whether the dead plants are the source of the problem.
+
+```{r}
+# Fits the model and returns the two assumption checks.
+# Levene (Brown-Forsythe version): ANOVA on the distance of each residual
+# from its group median. H0: all groups have the same spread.
+check_model <- function(formula, data) {
+  m <- aov(formula, data = data)
+  r <- residuals(m)
+  g <- droplevels(interaction(model.frame(m)$Treatment, model.frame(m)$Variety))
+  lev <- summary(aov(abs(r - ave(r, g, FUN = median)) ~ g))[[1]][1, 5]
+  data.frame(plants = length(r),
+             shapiro_p = signif(shapiro.test(r)$p.value, 2),
+             levene_p = signif(lev, 2),
+             interaction_p = signif(summary(m)[[1]]["Treatment:Variety", 5], 2))
+}
+
+checks <- do.call(rbind, lapply(c("height_final", "Total_weight", "Roots_weight"), function(y) {
+  survivors <- F1[!is.na(F1[[y]]) & F1[[y]] > 0, ]
+  rbind(
+    cbind(response = y, model = "original",            check_model(as.formula(paste(y, "~ Treatment * Variety + Block")), F1)),
+    cbind(response = y, model = "log(y+1)",            check_model(as.formula(paste0("log1p(", y, ") ~ Treatment * Variety + Block")), F1)),
+    cbind(response = y, model = "log(y+1), survivors", check_model(as.formula(paste0("log1p(", y, ") ~ Treatment * Variety + Block")), survivors)))
+}))
+checks
+pick <- function(y, mod, col) checks[checks$response == y & checks$model == mod, col]
+# Largest group SD divided by smallest, total weight: original vs log scale
+sd_ratio <- function(x) { v <- tapply(x, F1$PlantVarTreat, sd, na.rm = TRUE); round(max(v) / min(v)) }
+ratio_raw <- sd_ratio(F1$Total_weight); ratio_log <- sd_ratio(log1p(F1$Total_weight))
+# Surviving inoculated Curly plants (weight above 0)
+curly_surv_w <- sum(F1$Variety == "Curly" & F1$Treatment == "KX31-inoculated" & F1$Total_weight > 0, na.rm = TRUE)
+```
+
+```{r}
+# Residual plots of the log model for total weight, all plants
+model_logw <- aov(log1p(Total_weight) ~ Treatment * Variety + Block, data = F1)
+par(mfrow = c(2, 2)); plot(model_logw); par(mfrow = c(1, 1))
+```
+
+**The log transform alone does not fix the assumptions.** It made the spreads more even (for total weight, the largest group SD fell from `r ratio_raw` to `r ratio_log` times the smallest), but Levene's test still finds unequal spreads for all three responses, and for height and total weight the residuals became *less* normal (Shapiro-Wilk p `r fmt_p(pick("Total_weight", "log(y+1)", "shapiro_p"))` for total weight). The residual plots show why: dead plants are recorded as 0, and log(0 + 1) is still 0, so they stay a separate cluster far from the living plants.
+
+**Removing the dead plants helps for the weights, but not fully.** On survivors only, root weight passes both checks (Shapiro-Wilk p `r pick("Roots_weight", "log(y+1), survivors", "shapiro_p")`, Levene p `r pick("Roots_weight", "log(y+1), survivors", "levene_p")`) and total weight has similar spreads (Levene p `r pick("Total_weight", "log(y+1), survivors", "levene_p")`); height still fails both. There is a catch: the survivors-only models lose the most affected group. No inoculated Curly plant has any root weight, and only `r curly_surv_w` have any total weight, so these models say almost nothing about Curly. The lesson is that the zeros, more than the scale, cause the problems: dead and living plants behave like two kinds of data. This supports treating survival and growth of the survivors as two separate questions, as the GLMMs in `scripts/GLMM_paper_analysis.R` do within one model.
+
+Two further points:
+
+- On the log scale an effect is a proportion, not a difference, so the interaction can change: for height it is no longer significant (p `r pick("height_final", "log(y+1)", "interaction_p")` vs `r pick("height_final", "original", "interaction_p")` on the original scale). Whether varieties "differ in their response" depends on whether we compare centimetres or proportions.
+- The main conclusion does not change: in every version, inoculated plants grew less than controls in every variety that could be compared (all p \< 0.001).
+
 ## Summary
 
 - KX31 reduced height, total weight and root weight in all four varieties; the ANOVA comparisons and the assumption-free Wilcoxon tests agree.
 - The effect depended on the variety for every response (Treatment × Variety interaction). Relative to their own controls, the parsley varieties, especially Curly, lost the most growth.
 - Among inoculated plants, celery showed high discoloration, Italian parsley little, and Curly was split between mild discoloration and 100%.
 - Block had no detectable effect.
-- Normality and equal variances were violated for every response, mainly because of dead plants (zeros) and the 0–100% limits of discoloration. The conclusions rely on tests that agree with and without those assumptions; the GLMMs in `scripts/GLMM_paper_analysis.R` model these features directly.
+- Normality and equal variances were violated for every response, mainly because of dead plants (zeros) and the 0–100% limits of discoloration. A log transformation evened out the spreads but did not fix the residuals; analysing survivors separately fixed root weight and partly total weight, but leaves out most inoculated Curly plants. The conclusions rely on tests that agree with and without those assumptions; the GLMMs in `scripts/GLMM_paper_analysis.R` model survival and growth directly.

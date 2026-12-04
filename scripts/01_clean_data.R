@@ -19,6 +19,8 @@ raw$Rep.1[fix] <- 8
 #   Rep = plant number in its group (R1-R26), Rep.1 = position in the block.
 # - TreatCode, PlantVar and PlantVarTreat are dropped: they only repeat
 #   Plant, Variety and Treatment.
+# - height_middle (height at 41 days after inoculation) is dropped: the group
+#   decided to analyse the final assessment only.
 clean <- data.frame(
   crop                = raw$Plant,
   variety             = raw$Variety,
@@ -26,7 +28,6 @@ clean <- data.frame(
   block               = raw$Block,
   position            = raw$Rep.1,
   plant_no            = as.integer(sub("R", "", raw$Rep)),   # "R7" becomes 7
-  height_41dai_cm     = raw$height_middle,
   height_final_cm     = raw$height_final,
   total_weight_g      = raw$Total_weight,
   root_weight_g       = raw$Roots_weight,

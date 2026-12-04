@@ -40,7 +40,8 @@ Both are corrected (or avoided) in code, never in the file:
 ## Derived files
 
 - `clean/Foa4_gh_clean.csv` (made by `scripts/01_clean_data.R`): clear column
-  names with units, TreatCode/PlantVar/PlantVarTreat dropped, `dead` added
+  names with units, TreatCode/PlantVar/PlantVarTreat dropped, `height_middle`
+  dropped (the group analyses the final assessment only), `dead` added
   (final height and weight both 0).
 - `fusarium.Rdata` (made by `scripts/Dataclean.R`, not tracked by Git): object
   `F1` with the original column names, minus `height_middle` and

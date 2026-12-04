@@ -26,12 +26,21 @@ scripts/
   01_clean_data.R            raw -> data/clean/Foa4_gh_clean.csv
   02_ttest_celery.R          t-test, celery C26 vs C42
   03_anova_crops.R           one-way ANOVA, celery vs Curly vs Italian
+  04_multivariate.R          correlations, PCA and LDA (teacher's request)
+  05_figures.R               key figures of scripts 01-04 -> results/figures/
   Dataclean.R                raw -> data/fusarium.Rdata (object F1), used by the Quarto files
   GLMM_paper_analysis.R      Simon's GLMM analysis, fixed so it runs on this repo
   GLMM_original_Simon_2024-04-11.R   Simon's script as received (reference only, does not run as is)
-results/                     tables and figures written by the scripts
-Project_proposal.qmd, Final_Document.qmd, Quarto<Name>.qmd   reports
+results/                     tables and figures from GLMM_paper_analysis.R
+results/figures/             figures from 05_figures.R
+Final_Document.qmd           final report (uses references.bib)
+QuartoLAj_revised.qmd        Lajanda's analysis, revised: Treatment x Variety ANOVA with assumption checks
+Project_proposal.qmd, Quarto<Name>.qmd   proposal and individual working files
 ```
+
+**Final assessment only:** all analyses use the final assessment. The
+intermediate height (`height_middle`, 41 days after inoculation) is kept in the
+raw file but dropped by both cleaning scripts.
 
 ## Which dataset each analysis uses
 
@@ -39,8 +48,8 @@ All analyses start from the same raw file. There are two cleaning routes:
 
 | Analysis | Reads | Made from raw by |
 |---|---|---|
-| `scripts/02_ttest_celery.R`, `scripts/03_anova_crops.R` | `data/clean/Foa4_gh_clean.csv` | `scripts/01_clean_data.R` (renames columns, fixes one plant position, adds `dead`) |
-| `QuartoLAj.qmd`, `QuartoMalea.qmd`, `QuartoMarta.qmd`, Riley's qmd | `data/fusarium.Rdata` (object `F1`) | `scripts/Dataclean.R` (keeps original column names, drops `height_middle` and `Rate_discoloration`) |
+| `scripts/02_ttest_celery.R` to `scripts/05_figures.R` | `data/clean/Foa4_gh_clean.csv` | `scripts/01_clean_data.R` (renames columns, fixes one plant position, drops `height_middle`, adds `dead`) |
+| `QuartoLAj_revised.qmd`, `QuartoLAj.qmd`, `QuartoMalea.qmd`, `QuartoMarta.qmd`, Riley's qmd | `data/fusarium.Rdata` (object `F1`) | `scripts/Dataclean.R` (keeps original column names, drops `height_middle` and `Rate_discoloration`) |
 | `scripts/GLMM_paper_analysis.R` | `data/raw/Foa4_gh_data.csv` directly | nothing (the script prepares the data itself) |
 
 The measurements are identical in both routes; only column names and the
@@ -49,10 +58,13 @@ columns kept differ.
 ## How to run
 
 Open `2026C_FusariumGreenhouse.Rproj` in RStudio (so paths start at the project
-folder), then run in this order:
+folder), restart R (Session > Restart R), then run in this order:
 
 1. `scripts/01_clean_data.R` and `scripts/Dataclean.R` (create the derived data)
-2. any analysis script or Quarto file
+2. any analysis script (`02` to `05`, `GLMM_paper_analysis.R`) or Quarto file
+
+`GLMM_paper_analysis.R` needs: tidyverse, ggh4x, glmmTMB, DHARMa, ggResidpanel,
+emmeans, multcomp, ggpubr, writexl, ggthemes. Scripts 01-05 need only base R and MASS.
 
 ## Teacher's feedback
 

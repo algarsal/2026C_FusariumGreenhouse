@@ -22,16 +22,18 @@ cols <- c("lightblue", "steelblue", "lightgreen", "darkgreen",
 short <- c("C26\nCtrl", "C26\nInoc", "C42\nCtrl", "C42\nInoc",
            "Curly\nCtrl", "Curly\nInoc", "Ital.\nCtrl", "Ital.\nInoc")
 
-vars <- c("height_41dai_cm", "height_final_cm", "total_weight_g",
-          "root_weight_g", "discoloration_pct")
-labels <- c("Height 41 dai (cm)", "Final height (cm)", "Total weight (g)",
-            "Root weight (g)", "Discoloration (%)")
+# Final assessment only
+vars <- c("height_final_cm", "total_weight_g", "root_weight_g",
+          "discoloration_pct")
+labels <- c("Final height (cm)", "Total weight (g)", "Root weight (g)",
+            "Discoloration (%)")
+abbrev <- c("Height", "TotW", "RootW", "Disc")
 
 
 #### Fig 1. All responses by group (data overview, from 01) ####
 # Every plant shown as a point on top of the boxplot.
-png("results/figures/fig1_responses_by_group.png", width = 2400, height = 1500, res = 200)
-par(mfrow = c(2, 3), mar = c(4, 4, 2, 1))
+png("results/figures/fig1_responses_by_group.png", width = 2000, height = 1600, res = 200)
+par(mfrow = c(2, 2), mar = c(4, 4, 2, 1))
 for (i in seq_along(vars)) {
   boxplot(dat[[vars[i]]] ~ dat$group, col = cols, names = short, las = 1,
           xlab = "", ylab = labels[i], main = labels[i], outline = FALSE,
@@ -112,8 +114,8 @@ draw_cor <- function(m, title) {
   pal <- colorRampPalette(c("firebrick", "white", "steelblue"))(21)
   image(1:k, 1:k, m[, k:1], zlim = c(-1, 1), col = pal, axes = FALSE,
         xlab = "", ylab = "", main = title)
-  axis(1, at = 1:k, labels = c("H41", "Hfin", "TotW", "RootW", "Disc"), cex.axis = 0.8)
-  axis(2, at = 1:k, labels = rev(c("H41", "Hfin", "TotW", "RootW", "Disc")), las = 1, cex.axis = 0.8)
+  axis(1, at = 1:k, labels = abbrev, cex.axis = 0.8)
+  axis(2, at = 1:k, labels = rev(abbrev), las = 1, cex.axis = 0.8)
   text(rep(1:k, k), rep(k:1, each = k), sprintf("%.2f", m), cex = 0.8)
 }
 png("results/figures/fig5_correlations.png", width = 2000, height = 1000, res = 200)
@@ -129,14 +131,14 @@ pct <- round(100 * pca$sdev^2 / sum(pca$sdev^2))
 
 png("results/figures/fig6_pca.png", width = 3000, height = 1000, res = 200)
 par(mfrow = c(1, 3), mar = c(5, 4, 2, 1))
-barplot(pct, names.arg = paste0("PC", 1:5), ylim = c(0, 100),
+barplot(pct, names.arg = paste0("PC", seq_along(pct)), ylim = c(0, 100),
         ylab = "Variance explained (%)", main = "Variance per component (04)")
 plot(pca$x[, 1], pca$x[, 2], col = cols[d$group], pch = 16, cex = 0.8,
      xlab = paste0("PC1 (", pct[1], "%)"), ylab = paste0("PC2 (", pct[2], "%)"),
      main = "PCA scores (04)")
 legend("bottomleft", legend = levels(d$group), col = cols, pch = 16, cex = 0.6, bty = "n")
 # Loadings: weight of each variable in PC1 and PC2. Long bar = important.
-barplot(t(pca$rotation[, 1:2]), beside = TRUE, names.arg = c("H41", "Hfin", "TotW", "RootW", "Disc"),
+barplot(t(pca$rotation[, 1:2]), beside = TRUE, names.arg = abbrev,
         col = c("grey40", "grey80"), ylim = c(-1, 1), ylab = "Loading",
         main = "Variable weights (loadings) (04)")
 abline(h = 0)
@@ -147,8 +149,8 @@ dev.off()
 #### Fig 7. LDA (from 04) ####
 d_std <- d
 d_std[, vars] <- scale(d[, vars])
-form <- group ~ height_41dai_cm + height_final_cm + total_weight_g +
-  root_weight_g + discoloration_pct
+form <- group ~ height_final_cm + total_weight_g + root_weight_g +
+  discoloration_pct
 lda_fit <- lda(form, data = d_std)
 lda_cv  <- lda(form, data = d_std, CV = TRUE)
 scores  <- predict(lda_fit)$x
@@ -169,3 +171,4 @@ dev.off()
 
 # List the saved files
 list.files("results/figures")
+

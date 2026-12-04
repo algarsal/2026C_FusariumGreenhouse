@@ -33,7 +33,7 @@ dir.create("results", showWarnings = FALSE)
 # fresh session. Recovered from that workspace; the only change is
 # legend.margin -> legend.spacing, which current ggplot2 requires.
 # Needs the ggthemes package (theme_foundation).
-theme_Publication <- function(base_size = 12, base_family = "Arial") {
+theme_Publication <- function(base_size = 12, base_family = "sans") {
   (ggthemes::theme_foundation(base_size = base_size, base_family = base_family) +
      theme(plot.title = element_text(face = "bold", size = rel(1.2), hjust = 0.5),
            text = element_text(),
@@ -285,7 +285,7 @@ fusarium_rootwt_contr$y.position <- c(17, 28, 9, 13)
                            "", "","", "")) +
   stat_pvalue_manual(fusarium_rootwt_contr))
 
-#### Height Analysis - final ####
+#### Height Analysis (final assessment only) ####
 fusarium_height_mod = glmmTMB(height_final ~ Treatment*Plant*Variety+ (1|Block), data = fusarium,
                               family = tweedie(link = 'log'),
                               dispformula = ~ Treatment:Variety)
@@ -336,58 +336,6 @@ fusarium_height_contr$y.position <- c(23, 26, 20, 22)
   stat_pvalue_manual(fusarium_height_contr))
 
 ggsave("results/height_final.svg", plot = height_plot)
-
-#### Height Analysis - 41 dai ####
-# Same model as above for the mid-experiment height. Objects are named
-# "height41" so they do not overwrite the final-height results.
-fusarium_height41_mod = glmmTMB(height_middle ~ Treatment*Plant*Variety+ (1|Block), data = fusarium,
-                                family = tweedie(link = 'log'),
-                                dispformula = ~ Treatment:Variety)
-
-fusarium_height41_res = simulateResiduals(fusarium_height41_mod) |>
-  residuals(quantileFunction = qnorm, outlierValues = c(-5, 5))
-fusarium_height41_fit = fitted(fusarium_height41_mod)
-resid_auxpanel(fusarium_height41_res, fusarium_height41_fit)
-
-joint_tests(fusarium_height41_mod, component = 'cond')
-
-(fusarium_height41_emm = emmeans(fusarium_height41_mod, ~ Treatment|Plant:Variety,
-                                 type = 'response'))
-(fusarium_height41_cld = cld(fusarium_height41_emm, reversed = T, Letters = letters))
-
-(fusarium_height41_contr = contrast(fusarium_height41_emm, 'pairwise'))
-fusarium_height41_contr <- as.data.frame(fusarium_height41_contr)
-
-fusarium_height41_contr$Treatment <- as.factor("Control")
-fusarium_height41_contr$group1 <- as.factor("Control")
-fusarium_height41_contr$group2 <- as.factor("KX31-inoculated")
-fusarium_height41_contr$p.adj.signif <- p_to_stars(fusarium_height41_contr$p.value)
-fusarium_height41_contr$y.position <- c(25, 29, 18, 23)
-
-# Plot the results
-(height41_plot <- fusarium_height41_cld |>
-    as.data.frame() |>
-    mutate(.group = gsub(' ', '', .group)) |>
-    ggplot(aes(x = Treatment, fill = Treatment)) +
-    facet_grid(cols = vars(Variety),switch="both")+
-    geom_col(aes(y = response)) +
-    geom_errorbar(aes(ymin = asymp.LCL, ymax = asymp.UCL),
-                  width = .2) +
-    theme_Publication() +
-    labs(y = "Plant height at 41 dai (cm)",x = "")  +
-    scale_y_continuous(breaks = round(seq(0, 30, by = 10),1)) +
-    guides(fill=guide_legend(title="Treatments")) +
-    scale_fill_manual(values = c("#D3D3D3", "#000000"))+
-    theme(axis.ticks.x = element_blank(),
-          plot.margin = unit(c(0,0.2,0,1), 'lines'),
-          strip.background = element_blank(),
-          strip.text.x = element_blank(),
-          strip.placement = "outside")+
-    scale_x_discrete(label=c("", "","","",
-                             "", "","", "")) +
-    stat_pvalue_manual(fusarium_height41_contr))
-
-ggsave("results/height_41dai.svg", plot = height41_plot)
 
 #### Discoloration Analysis ####
 # This analysis will use the original percentage data (scaled to be a
@@ -638,3 +586,4 @@ ggsave("results/fig6.svg", plot = fig6, units = "px", width = 2800, height = 210
        device = "svg", dpi = 300)
 ggsave("results/fig6_legend.svg", plot = legend1, units = "px", width = 2800, height = 2100,
        device = "svg", dpi = 300, bg="white")
+
