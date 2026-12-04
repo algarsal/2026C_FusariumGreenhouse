@@ -1,0 +1,123 @@
+---
+title: "Materials_and_Methods"
+format: html
+editor: visual
+---
+
+## Materials and Methods
+
+Marta and Malea, copy pasted from our word document
+
+**Materials and methods**
+
+**1. Origin of the data**\
+The used dataset comes from Ferreira Junior et al. (2024), who studied an outbreak of Fusarium wilt caused by *Fusarium oxysporum* f. sp. *apii* race 4 (Foa4) in celery fields of South Florida in 2022 ([doi:10.1094/PDIS-01-24-0075-RE](https://doi.org/10.1094/PDIS-01-24-0075-RE)). To test the pathogenicity and virulence of the Florida isolate KX31, the authors ran a greenhouse experiment with two celery cultivars (Duda 30 and Duda 71, coded C26 and C42 in the dataset) and two parsley varieties (curly and Italian). Root tips were clipped. Inoculated plants were then dipped in a spore suspension (1.5 × 10⁵ spores/ml) for 20 min, and control plants in water. Plants were transplanted into sterilized muck soil and arranged in a randomized complete block design with four blocks.
+
+No new plants were grown for this project, we re-analysed the authors data.
+
+The experiment followed a 4 × 2 factorial design:
+
+- Variety (4 levels, nested in crop): C26 and C42 (celery), Curly and Italian (parsley).
+
+- Treatment (2 levels): non-inoculated control and inoculated with KX31.
+
+This gives 8 variety × treatment groups of 26 plants each (6 plants in blocks 1–3 and 8 in block 4), 208 plants in total, with one row per plant. The following response variables were recorded:
+
+| Variable | Unit | Column name in data file |
+|---|---|---|
+| Plant height at 41 days after inoculation (dai) | cm | `height_41dai_cm` |
+| Final plant height (51 dai) | cm | `height_final_cm` |
+| Total fresh weight (51 dai) | g | `total_weight_g` |
+| Root fresh weight (51 dai) | g | `root_weight_g` |
+| Vascular discoloration | % lesioned area | `discoloration_pct` |
+| Vascular discoloration rating | ordinal 0–6 | `discoloration_score` |
+| Plant dead at the end of the trial | TRUE/FALSE | `dead` |
+
+: Response variables recorded per plant. {#tbl-variables}
+
+Dead plants were recorded as 0 for height and weight, so these variables contain many zeros. They were kept in all analyses, because death is the most severe outcome of infection. Some values are missing: 3 for final height, 19 for each weight variable and 22 for discoloration.
+
+**2. Statistical analysis in the original study**
+
+All analyses were performed in R v4.2.2 with the *glmmTMB* package. For each response, the fixed effects were treatment, plant species and cultivar (cultivar nested within species, including their interactions), and block was a random effect. Vascular discoloration, converted to a proportion, was modeled with an ordered beta distribution and a logit link. This distribution handles values bounded between 0 and 1, including exact 0 % and 100 % observations. Plant height (at 41 and 51 dai), total weight and root weight were modeled with a Tweedie distribution and a log link, which suits positive continuous data with many zeros from dead plants. In these models the dispersion parameter was allowed to differ between treatments (and cultivars) to account for the larger variability of inoculated plants. Model fit was checked with simulated quantile residuals (*DHARMa* package). Joint F tests were used to assess fixed effects and their interactions. Control and inoculated plants were then compared within each cultivar using estimated marginal means (*emmeans* package), with significance set at P \< 0.05. When all observations in a group had the same value (e.g. 0 % discoloration in C42 controls), quasi-complete separation prevented reliable estimation, and those comparisons were flagged as "qc". Finally, the relationships between vascular discoloration and plant height, total weight and root weight were analyzed with Tweedie models with a log link. Although the paper describes these as GLMMs, the original script fits them without the block random effect. Slopes were estimated with *emtrends* and converted to percentage change per 1 % increase in discoloration using the delta method.
+
+**3. Software and data preparation**
+
+All analyses were done in R (via RStudio) using base R, the package emmeans for comparisons within varieties and mass for linear discriminant analysis. The raw data were cleaned with the script 01_clean_data.R and saved as Foa4_gh_clean.csv. Variety, Treatment and Block were coded as factors, with Block as a fixed effect. Missing values were not imputed, so the number of plants per group ranged from 20 to 26 depending on the variable. The test for each analysis was chosen before looking at the results, with α = 0.05 throughout and Holm correction for multiple comparisons. Because the residuals were not normally distributed, each parametric test was paired with a rank-based test, and a conclusion was considered robust when both agreed.
+
+**4. Comparison of the two celery cultivars (t-test)**
+
+To decide whether the celery cultivars C26 and C42 could be grouped in further analyses, we compared their vascular discoloration (%) in inoculated plants (n = 24 per cultivar; script 02_ttest_celery.R). Means and standard deviations were calculated per cultivar, and the data were inspected with boxplots.
+
+- Assumptions**:** normality of the residuals was checked with the Shapiro–Wilk test and a Q–Q plot. Equality of variances was checked with an F test (var.test).
+
+- Main test: Welch two-sample t-test (t.test, two-sided), which does not assume equal variances.
+
+- Robustness check: Wilcoxon rank-sum test (wilcox.test), which does not assume normality.
+
+- Power: the smallest difference detectable with 80% power was calculated with power.t.test from the group size, the pooled SD and α = 0.05.
+
+
+# 5. Effect of inoculation on growth: two-way ANOVA
+
+For final plant height, total weight and root weight, we tested whether inoculation reduced growth and whether this effect differed between varieties. Each response was analysed separately with the steps below.
+
+## 5.1 Descriptive statistics and plots
+
+- For each of the 8 variety × treatment groups we calculated the number of plants with a value (n), the mean and the standard deviation (SD).
+
+- To compare varieties of different size, we expressed the effect of inoculation as a relative value.
+
+- The data were shown as boxplots of the 8 groups, ordered by variety, with control and inoculated plants side by side and celery separated from parsley.
+
+## 5.2 Model
+
+Each response was analysed with a two-way analysis of variance including the block:
+
+Code used: aov(height_final \~ Treatment \* Variety + Block, data = F1) (Example for final height)
+
+- The Treatment term tests whether inoculation changed the response on average.
+
+- The Treatment × Variety interaction is the main question: does the effect of inoculation differ between varieties?
+
+- The Block term removes variation between greenhouse blocks.
+
+## 5.3 Checking the assumptions
+
+The ANOVA assumes normally distributed residuals with equal variance in all groups. For each model we checked:
+
+1. Residual plots (plot(model)): Residuals vs Fitted (points should form an even band around 0), normal Q-Q (points should follow the line), Scale-Location (flat line = equal variances) and Residuals vs Leverage.
+
+2. Normality: Shapiro-Wilk test on the model residuals.
+
+3. Equal variances: Bartlett's test across the 8 groups. For root weight this test could not be computed, because all inoculated Curly plants had 0 g (zero variance).
+
+Both assumptions were violated for all three responses, mainly because dead plants formed a cluster of zeros and large control plants varied much more than small inoculated ones. We therefore treated ANOVA p-values as approximate and confirmed every comparison with a rank-based test (4.5).
+
+## 5.4 Post-hoc comparisons
+
+Instead of comparing all 28 possible pairs of groups with Tukey's test, we made only the 4 comparisons that answer the research question: control vs inoculated within each variety.
+
+1. Estimated marginal means for each treatment within each variety were calculated from the ANOVA model (emmeans(model, \~ Treatment \| Variety)).
+
+2. The difference control - inoculated was tested within each variety (pairs()), with 95% confidence intervals (infer = TRUE).
+
+3. The 4 p-values were adjusted together with the Holm method (summary(..., by = NULL, adjust = "holm")).
+
+## 5.5 Robustness check
+
+For each variety, we also compared control and inoculated plants with the Wilcoxon rank-sum test (wilcox.test, exact = FALSE), which assumes neither normality nor equal variances. The 4 p-values were Holm-adjusted. An effect was considered supported when the ANOVA comparison and the Wilcoxon test agreed.
+
+**6. Vascular discoloration: ANOVA and Tukey test**
+
+Almost all control plants had 0% discoloration (all C42 controls were 0%), so a model including controls would contain a group with no variation. We therefore compared the four varieties among inoculated plants only. Discoloration was analysed with aov(discoloration \~ Variety + Block), and the assumptions were checked as in 4.3 (Bartlett's test across the 4 varieties). All 6 pairs of varieties were compared with Tukey's HSD test (TukeyHSD). Because the residuals were not normal (many plants at 100%), we also ran a Kruskal–Wallis test followed by Holm-adjusted pairwise Wilcoxon tests. A difference was considered supported when Tukey and Wilcoxon agreed.
+
+# 7. Multivariate analysis: correlation, PCA and LDA
+
+To see how the response variables relate to each other and which of them best separate the groups, we used five variables: height at 41 dai, final height, total weight, root weight and discoloration (script 04_multivariate.R). Only plants with values for all five were included (183 of 208 plants; 20–24 per group).
+
+1. Correlation: Spearman rank correlations between all pairs of variables (cor(..., method = "spearman")), chosen because the variables were not normal and contained many zeros. Correlations were calculated for all plants and separately for inoculated plants only, because across all plants much of the correlation is caused by the treatment itself. Pairwise scatterplots were inspected, and significance was tested with cor.test where needed.
+
+2. Principal component analysis (PCA): prcomp() on standardized variables (scale. = TRUE, mean 0 and SD 1), because the variables are in different units. We report the proportion of variance explained by each component and the loadings of PC1 and PC2, and plotted the plants on PC1 and PC2 coloured by group, together with a biplot.
+
+3. Linear discriminant analysis (LDA): lda() from MASS on the standardized variables, with the 8 variety × treatment groups as classes. We report the proportion of between-group separation explained by each discriminant function and the standardized coefficients of LD1 and LD2. Classification accuracy was estimated by leave-one-out cross-validation (CV = TRUE) and compared with chance level (1/8 = 0.125). Because LDA assumes multivariate normality and equal group covariances, which these data do not meet, it was used descriptively.
