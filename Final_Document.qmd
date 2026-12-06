@@ -42,7 +42,7 @@ The experiment followed a 4 × 2 factorial design:
 This gives 8 variety × treatment groups of 26 plants each (6 plants in blocks 1–3 and 8 in block 4), 208 plants in total, with one row per plant. The following response variables were recorded:
 
 | Variable | Unit | Column name in data file |
-|----|----|----|
+|------------------------|------------------------|------------------------|
 | Plant height at 41 days after inoculation (dai) | cm | `height_41dai_cm` |
 | Final plant height (51 dai) | cm | `height_final_cm` |
 | Total fresh weight (51 dai) | g | `total_weight_g` |
@@ -55,7 +55,7 @@ This gives 8 variety × treatment groups of 26 plants each (6 plants in blocks 1
 
 Dead plants were recorded as 0 for height and weight, so these variables contain many zeros. They were kept in all analyses, because death is the most severe outcome of infection. Some values are missing: 3 for final height, 19 for each weight variable and 22 for discoloration.
 
-### 6. 2 Statistical analysis in the original study
+### 6.2 Statistical analysis in the original study
 
 All analyses were performed in R v4.2.2 with the *glmmTMB* package, a GLMM (Generalized linear mixed model). GLMM allows the treatment of the block parameter as random effect. For each response, the fixed effects were treatment, plant species and cultivar (cultivar nested within species, including their interactions), and block was a random effect.
 
@@ -67,7 +67,7 @@ Control and inoculated plants were then compared within each cultivar using esti
 
 Finally, the relationships between vascular discoloration and plant height, total weight and root weight were analyzed with Tweedie models with a log link. Although the paper describes these as GLMMs, the original script fits them without the block random effect (GLM). Slopes were estimated with *emtrends* and converted to percentage change per 1 % increase in discoloration using the delta method.
 
-### 6. 3 Software and data preparation
+### 6.3 Software and data preparation
 
 All analyses were done in R (via RStudio) using base R, the package emmeans for comparisons within varieties and mass for linear discriminant analysis. The raw data were cleaned with the script 01_clean_data.R and saved as Foa4_gh_clean.csv. Variety, Treatment and Block were coded as factors, with Block as a fixed effect. Missing values were not imputed, so the number of plants per group ranged from 20 to 26 depending on the variable. The test for each analysis was chosen before looking at the results, with α = 0.05 throughout and Holm correction for multiple comparisons. Because the residuals were not normally distributed, each parametric test was paired with a rank-based test, and a conclusion was considered robust when both agreed.
 
