@@ -149,10 +149,10 @@ To see how the response variables relate to each other and which of them best se
 
 3.  Linear discriminant analysis (LDA): lda() from MASS on the standardized variables, with the 8 variety × treatment groups as classes. We report the proportion of between-group separation explained by each discriminant function and the standardized coefficients of LD1 and LD2. Classification accuracy was estimated by leave-one-out cross-validation (CV = TRUE) and compared with chance level (1/8 = 0.125). Because LDA assumes multivariate normality and equal group covariances, which these data do not meet, it was used descriptively.
 
-# 4.  Results. 
+# 6.  Results. 
 ##Figures and tables with captions and description of what do they mean. Never include citations in this part. This is only your work.
 
-# 5.  Discussion.
+# 7.  Discussion.
 
 *Draft: Tarciso. Numbers come from `scripts/02`–`05`, `QuartoLAj_revised.qmd` and `scripts/GLMM_paper_analysis.R`.*
 
