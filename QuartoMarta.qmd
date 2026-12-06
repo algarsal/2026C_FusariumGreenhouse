@@ -8,4 +8,4 @@ editor: visual
 load("data/fusarium.Rdata") #to load the data
 
 c26 <- subset(F1, PlantVar == "Celery_C26") #to use only the data for celery C26
- ```
+```

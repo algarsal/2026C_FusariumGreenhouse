@@ -1,13 +1,13 @@
 ---
-title: "Final_Document"
+title: "Susceptibility of celery and parsley cultivars to Fusarium oxysporum f. sp. apii under greenhouse conditions"
 format: html
 editor: visual
 bibliography: references.bib
 ---
 
-# 1.  Title: "Susceptibility of celery and parsley cultivars to *Fusarium oxysporum* f. sp. *apii* under greenhouse conditions"
+# 1 Title: "Susceptibility of celery and parsley cultivars to *Fusarium oxysporum* f. sp. *apii* under greenhouse conditions"
 
-# 2.  Team members names:
+# 2 Team members:
 
 - Lajanda Blake
 - Malea Hilschert
@@ -15,25 +15,23 @@ bibliography: references.bib
 - Riley White
 - Tarciso A Ferreira Jr
 
-# 3.  Introduction. 
-##Why your project is interesting? and What is known already about it? Most citations should be done in the introduction.
+# 3 Introduction
 
-Fusarium oxysporum is a vascular pathogen that infects the roots, colonizes the plant asymptomatically, and eventually causes above ground symptoms such as wilting, chlorosis, and necrosis. (Ma et al., 2013) F. oxysporum f. sp. apii (Foa) is the causal agent fusarium wilt in celery and consists of several different races of the pathogen with varying levels of pathogenicity. Races 2 and 4 are the most damaging to celery, with race 2 previously being the most problematic but is currently controlled through resistant varieties (Lee et al., 2025) and race 4 having emerged more recently in 2013 and facing no available resistance in celery fields. (Epstein et al., 2017) Race 4 causes similar water soaked lesions and vascular discoloration as other races of the pathogen, but is characterized by more severe symptoms that can even travel even into the petioles of celery plants. (Ferreira Junior et al., 2024) In the spring of 2022, Fusarium oxysporum f. sp. apii caused high rates of incidence (as high as 100%) in Floridian fields examined by Ferreira et al. (2024), causing yield losses as high as 100%. As such, in the United States, where the disease is most prevalent, this pathogen remains as one of the primary considerations when breeding for celery. (Singh et al., 2025) The paper by Ferreira Junior et al. (2024) which we will be replicating sought to characterize race 4 of F. oxysporum f. sp. apii (Foa) and determine its pathogenicity on celery and parsley.
+*Fusarium oxysporum* is a vascular pathogen that infects the roots, colonizes the plant asymptomatically, and eventually causes above ground symptoms such as wilting, chlorosis, and necrosis. (Ma et al., 2013) *F. oxysporum* f. sp. *apii* (Foa) is the causal agent fusarium wilt in celery and consists of several different races of the pathogen with varying levels of pathogenicity. Races 2 and 4 are the most damaging to celery, with race 2 previously being the most problematic but is currently controlled through resistant varieties (Lee et al., 2025) and race 4 having emerged more recently in 2013 and facing no available resistance in celery fields. (Epstein et al., 2017) Race 4 causes similar water soaked lesions and vascular discoloration as other races of the pathogen, but is characterized by more severe symptoms that can even travel even into the petioles of celery plants. (Ferreira Junior et al., 2024) In the spring of 2022, *Fusarium oxysporum* f. sp. *apii* caused high rates of incidence (as high as 100%) in Floridian fields examined by Ferreira et al. (2024), causing yield losses as high as 100%. As such, in the United States, where the disease is most prevalent, this pathogen remains as one of the primary considerations when breeding for celery. (Singh et al., 2025) The paper by Ferreira Junior et al. (2024) which we will be replicating sought to characterize race 4 of *F. oxysporum* f*.* sp. *apii* (Foa) and determine its pathogenicity on celery and parsley.
 
-#4.  Objectives and hypotheses.
+# 4 Objective
 
-Objective: To evaluate the virulence of *F. oxysporum* f. sp. *apii* isolate KX31 on celery and parsley, and to compare the susceptibility of two celery cultivars and two parsley varieties.
+To evaluate the virulence of *F. oxysporum* f. sp. *apii* isolate KX31 on celery and parsley, and to compare the susceptibility of two celery cultivars and two parsley varieties.
 
-Hypotheses: Our hypotheses is that even if we dont do the the GLMM analyses we should still get the same results.
+# 5 Hypotheses
 
-#5.  Methods. 
-##Explain the origin and structure of your data. What have you done? And what did you use to do it? Step by step, so anyone could do it again by reading this part.
+Our hypotheses is that even if we don't do the the GLMM analyses we should still get the same results.
 
-by Marta and Malea
+# 6 Materials and methods
 
-**Materials and methods**
+### 6.1 Origin of the data
 
-**1. Origin of the data** The used dataset comes from Ferreira Junior et al. (2024), who studied an outbreak of Fusarium wilt caused by *Fusarium oxysporum* f. sp. *apii* race 4 (Foa4) in celery fields of South Florida in 2022 ([doi:10.1094/PDIS-01-24-0075-RE](https://doi.org/10.1094/PDIS-01-24-0075-RE)). To test the pathogenicity and virulence of the Florida isolate KX31, the authors ran a greenhouse experiment with two celery cultivars (Duda 30 and Duda 71, coded C26 and C42 in the dataset) and two parsley varieties (curly and Italian). Root tips were clipped. Inoculated plants were then dipped in a spore suspension (1.5 × 10⁵ spores/ml) for 20 min, and control plants in water. Plants were transplanted into sterilized muck soil and arranged in a randomized complete block design with four blocks.
+The used dataset comes from Ferreira Junior et al. (2024), who studied an outbreak of Fusarium wilt caused by *Fusarium oxysporum* f. sp. *apii* race 4 (Foa4) in celery fields of South Florida in 2022 ([doi:10.1094/PDIS-01-24-0075-RE](https://doi.org/10.1094/PDIS-01-24-0075-RE)). To test the pathogenicity and virulence of the Florida isolate KX31, the authors ran a greenhouse experiment with two celery cultivars (Duda 30 and Duda 71, coded C26 and C42 in the dataset) and two parsley varieties (curly and Italian). Root tips were clipped. Inoculated plants were then dipped in a spore suspension (1.5 × 10⁵ spores/ml) for 20 min, and control plants in water. Plants were transplanted into sterilized muck soil and arranged in a randomized complete block design with four blocks.
 
 The experiment followed a 4 × 2 factorial design:
 
@@ -44,7 +42,7 @@ The experiment followed a 4 × 2 factorial design:
 This gives 8 variety × treatment groups of 26 plants each (6 plants in blocks 1–3 and 8 in block 4), 208 plants in total, with one row per plant. The following response variables were recorded:
 
 | Variable | Unit | Column name in data file |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | Plant height at 41 days after inoculation (dai) | cm | `height_41dai_cm` |
 | Final plant height (51 dai) | cm | `height_final_cm` |
 | Total fresh weight (51 dai) | g | `total_weight_g` |
@@ -57,7 +55,7 @@ This gives 8 variety × treatment groups of 26 plants each (6 plants in blocks 1
 
 Dead plants were recorded as 0 for height and weight, so these variables contain many zeros. They were kept in all analyses, because death is the most severe outcome of infection. Some values are missing: 3 for final height, 19 for each weight variable and 22 for discoloration.
 
-**2. Statistical analysis in the original study**
+### 6. 2 Statistical analysis in the original study
 
 All analyses were performed in R v4.2.2 with the *glmmTMB* package, a GLMM (Generalized linear mixed model). GLMM allows the treatment of the block parameter as random effect. For each response, the fixed effects were treatment, plant species and cultivar (cultivar nested within species, including their interactions), and block was a random effect.
 
@@ -69,15 +67,15 @@ Control and inoculated plants were then compared within each cultivar using esti
 
 Finally, the relationships between vascular discoloration and plant height, total weight and root weight were analyzed with Tweedie models with a log link. Although the paper describes these as GLMMs, the original script fits them without the block random effect (GLM). Slopes were estimated with *emtrends* and converted to percentage change per 1 % increase in discoloration using the delta method.
 
-**3. Software and data preparation**
+### 6. 3 Software and data preparation
 
 All analyses were done in R (via RStudio) using base R, the package emmeans for comparisons within varieties and mass for linear discriminant analysis. The raw data were cleaned with the script 01_clean_data.R and saved as Foa4_gh_clean.csv. Variety, Treatment and Block were coded as factors, with Block as a fixed effect. Missing values were not imputed, so the number of plants per group ranged from 20 to 26 depending on the variable. The test for each analysis was chosen before looking at the results, with α = 0.05 throughout and Holm correction for multiple comparisons. Because the residuals were not normally distributed, each parametric test was paired with a rank-based test, and a conclusion was considered robust when both agreed.
 
-**4. Comparison of the two celery cultivars (t-test)**
+### 6.4 Comparison of the two celery cultivars (t-test)
 
 To decide whether the celery cultivars C26 and C42 could be grouped in further analyses, we compared their vascular discoloration (%) in inoculated plants (n = 24 per cultivar; script 02_ttest_celery.R). Means and standard deviations were calculated per cultivar, and the data were inspected with boxplots.
 
-- Assumptions**:** normality of the residuals was checked with the Shapiro–Wilk test and a Q–Q plot. Equality of variances was checked with an F test (var.test).
+- Assumptions: normality of the residuals was checked with the Shapiro–Wilk test and a Q–Q plot. Equality of variances was checked with an F test (var.test).
 
 - Main test: Welch two-sample t-test (t.test, two-sided), which does not assume equal variances.
 
@@ -85,11 +83,11 @@ To decide whether the celery cultivars C26 and C42 could be grouped in further a
 
 - Power: the smallest difference detectable with 80% power was calculated with power.t.test from the group size, the pooled SD and α = 0.05.
 
-# 5. Effect of inoculation on growth: two-way ANOVA
+# 7 Effect of inoculation on growth: two-way ANOVA
 
 For final plant height, total weight and root weight, we tested whether inoculation reduced growth and whether this effect differed between varieties. Each response was analysed separately with the steps below.
 
-## 5.1 Descriptive statistics and plots
+## 7.1 Descriptive statistics and plots
 
 - For each of the 8 variety × treatment groups we calculated the number of plants with a value (n), the mean and the standard deviation (SD).
 
@@ -97,7 +95,7 @@ For final plant height, total weight and root weight, we tested whether inoculat
 
 - The data were shown as boxplots of the 8 groups, ordered by variety, with control and inoculated plants side by side and celery separated from parsley.
 
-## 5.2 Model
+## 7.2 Model
 
 Each response was analysed with a two-way analysis of variance including the block:
 
@@ -109,7 +107,7 @@ Code used: aov(height_final \~ Treatment \* Variety + Block, data = F1) (Example
 
 - The Block term removes variation between greenhouse blocks.
 
-## 5.3 Checking the assumptions
+## 7.3 Checking the assumptions
 
 The ANOVA assumes normally distributed residuals with equal variance in all groups. For each model we checked:
 
@@ -121,7 +119,7 @@ The ANOVA assumes normally distributed residuals with equal variance in all grou
 
 Both assumptions were violated for all three responses, mainly because dead plants formed a cluster of zeros and large control plants varied much more than small inoculated ones. We therefore treated ANOVA p-values as approximate and confirmed every comparison with a rank-based test (4.5).
 
-## 5.4 Post-hoc comparisons
+## 7.4 Post-hoc comparisons
 
 Instead of comparing all 28 possible pairs of groups with Tukey's test, we made only the 4 comparisons that answer the research question: control vs inoculated within each variety.
 
@@ -131,15 +129,15 @@ Instead of comparing all 28 possible pairs of groups with Tukey's test, we made 
 
 3.  The 4 p-values were adjusted together with the Holm method (summary(..., by = NULL, adjust = "holm")).
 
-## 5.5 Robustness check
+## 7.5 Robustness check
 
 For each variety, we also compared control and inoculated plants with the Wilcoxon rank-sum test (wilcox.test, exact = FALSE), which assumes neither normality nor equal variances. The 4 p-values were Holm-adjusted. An effect was considered supported when the ANOVA comparison and the Wilcoxon test agreed.
 
-**6. Vascular discoloration: ANOVA and Tukey test**
+## 7.6 Vascular discoloration: ANOVA and Tukey test
 
 Almost all control plants had 0% discoloration (all C42 controls were 0%), so a model including controls would contain a group with no variation. We therefore compared the four varieties among inoculated plants only. Discoloration was analysed with aov(discoloration \~ Variety + Block), and the assumptions were checked as in 4.3 (Bartlett's test across the 4 varieties). All 6 pairs of varieties were compared with Tukey's HSD test (TukeyHSD). Because the residuals were not normal (many plants at 100%), we also ran a Kruskal–Wallis test followed by Holm-adjusted pairwise Wilcoxon tests. A difference was considered supported when Tukey and Wilcoxon agreed.
 
-# 7. Multivariate analysis: correlation, PCA and LDA
+## 7.7 Multivariate analysis: correlation, PCA and LDA
 
 To see how the response variables relate to each other and which of them best separate the groups, we used five variables: height at 41 dai, final height, total weight, root weight and discoloration (script 04_multivariate.R). Only plants with values for all five were included (183 of 208 plants; 20–24 per group).
 
@@ -149,34 +147,65 @@ To see how the response variables relate to each other and which of them best se
 
 3.  Linear discriminant analysis (LDA): lda() from MASS on the standardized variables, with the 8 variety × treatment groups as classes. We report the proportion of between-group separation explained by each discriminant function and the standardized coefficients of LD1 and LD2. Classification accuracy was estimated by leave-one-out cross-validation (CV = TRUE) and compared with chance level (1/8 = 0.125). Because LDA assumes multivariate normality and equal group covariances, which these data do not meet, it was used descriptively.
 
-# 6.  Results. 
-##Figures and tables with captions and description of what do they mean. Never include citations in this part. This is only your work.
+# 8 Results
 
-# 7.  Discussion.
+## 8.1 Plant Height
+
+Final plant height was reduced following inoculation in all varieties (Figure 1). Under control conditions, C42 celery had the greatest mean height (\~24 cm), followed by the Italian parsley, C26 celery, and Curly parsley. Inoculated plants were shorter but just how much shorter they were varied among the varieties. The greatest reductions were observed in Curly parsley, where plant height was zero in some individuals. In contrast, the inoculated celery plants retained moderate height compared to its control.
+
+![](images/clipboard-1113272268.png){width="453"}
+
+Figure 1. Boxplot showing the final plant height across the different crops and varieties.
+
+## 8.2 Plant Weight
+
+Inoculation significantly reduced total plant weight in all celery and parsley varieties. Under control conditions, C42 celery produced the greatest mean biomass (\~55 g), followed by C26 celery and both parsley varieties. Following inoculation, biomass declined sharply across all varieties, with most inoculated plants producing less than 10 g of total weight. The reduction was particularly severe in the parsley cultivars.
+
+![](images/clipboard-308075832.png){width="469"}
+
+Figure 2. Boxplot showing the total plant weight across the different crops and varieties.
+
+## 8.3 Root Weight
+
+Root weight was significantly reduced by inoculation across all celery and parsley varieties (Figure 3). Under control conditions, C42 celery exhibited the greatest mean root biomass (\~22 g), followed by C26 celery and both parsley varieties. Following inoculation, root weight declined sharply, with median values approaching zero in most varieties. The most pronounced reductions were observed in both parsley cultivars, where root biomass was nearly absent. T
+
+![](images/clipboard-3979511984.png){width="504"}
+
+Figure 3. Boxplot showing the root weight across the different crops and varieties.
+
+## 8.4 Vascular Discoloration
+
+Vascular discoloration increased substantially following inoculation in all varieties (Figure 4). Control plants generally exhibited little or no discoloration , whereas inoculated celery cultivars displayed extensive vascular browning, with median values exceeding 80%. Curly parsley showed intermediate levels of discoloration and considerable variability among plants. In contrast, Italian parsley exhibited the lowest median discoloration among inoculated treatments.
+
+![](images/clipboard-1619201657.png){width="480"}
+
+Figure 4. Boxplot showing the vascular discoloration across the different crops and varieties.
+
+# 9 Discussion
 
 *Draft: Tarciso. Numbers come from `scripts/02`–`05`, `QuartoLAj_revised.qmd` and `scripts/GLMM_paper_analysis.R`.*
 
-**Overview.** Isolate KX31 of *F. oxysporum* f. sp. *apii* caused disease in all four genotypes, but celery and parsley responded in different ways. Inoculated celery survived with severe vascular discoloration, whereas inoculated parsley lost most of its growth and, in Curly, often died. Below we discuss each hypothesis from the proposal, then what the comparison of statistical approaches taught us. All analyses use the final assessment only, so H5 (change in height between the intermediate and final assessments) was not tested.
+Overview. Isolate KX31 of *F. oxysporum* f. sp. *apii* caused disease in all four genotypes, but celery and parsley responded in different ways. Inoculated celery survived with severe vascular discoloration, whereas inoculated parsley lost most of its growth and, in Curly, often died. Below we discuss each hypothesis from the proposal, then what the comparison of statistical approaches taught us. All analyses use the final assessment only, so H5 (change in height between the intermediate and final assessments) was not tested.
 
-**H1. Mortality is higher in inoculated plants (partly supported).** No control plant died except three Curly controls, while 4 to 13 of the 26 inoculated plants died in each genotype. Within genotypes the increase was significant for Curly (Fisher's exact test, p = 0.006) and C42 (p = 0.023), borderline for C26 (p = 0.051) and not significant for Italian (p = 0.11). The zero-inflated model, which counts every plant with no remaining weight, gave a clearer picture: the probability of no weight was about six times higher in inoculated parsley than in inoculated celery (odds ratio 6.6, p \< 0.001), and much higher in Curly (92%) than in Italian (30%). With only 26 plants per group and few deaths in some genotypes, these tests have little power, which explains the borderline results.
+H1. Mortality is higher in inoculated plants (partly supported). No control plant died except three Curly controls, while 4 to 13 of the 26 inoculated plants died in each genotype. Within genotypes the increase was significant for Curly (Fisher's exact test, p = 0.006) and C42 (p = 0.023), borderline for C26 (p = 0.051) and not significant for Italian (p = 0.11). The zero-inflated model, which counts every plant with no remaining weight, gave a clearer picture: the probability of no weight was about six times higher in inoculated parsley than in inoculated celery (odds ratio 6.6, p \< 0.001), and much higher in Curly (92%) than in Italian (30%). With only 26 plants per group and few deaths in some genotypes, these tests have little power, which explains the borderline results.
 
-**H2. Inoculation reduces growth and increases discoloration (supported).** Final height, total weight and root weight were lower in inoculated plants of every genotype (all p \< 0.001, confirmed by Wilcoxon tests and by the GLMMs). Discoloration rose by 55 to 78 percentage points in C26, C42 and Curly. Italian parsley was the exception: discoloration was mild (17% vs 4% in controls), and whether the difference counts as significant depended on the method (two-way ANOVA with Tukey p = 0.53, GLMM p = 0.16, Wilcoxon p = 0.003). Low discoloration in Italian should not be read as resistance, since its inoculated plants kept only 4% of the control weight.
+H2. Inoculation reduces growth and increases discoloration (supported). Final height, total weight and root weight were lower in inoculated plants of every genotype (all p \< 0.001, confirmed by Wilcoxon tests and by the GLMMs). Discoloration rose by 55 to 78 percentage points in C26, C42 and Curly. Italian parsley was the exception: discoloration was mild (17% vs 4% in controls), and whether the difference counts as significant depended on the method (two-way ANOVA with Tukey p = 0.53, GLMM p = 0.16, Wilcoxon p = 0.003). Low discoloration in Italian should not be read as resistance, since its inoculated plants kept only 4% of the control weight.
 
-**H3. The effect of inoculation differs among genotypes (supported).** The Treatment × Variety interaction was significant for total weight, root weight and discoloration (p \< 0.001) and for final height (p = 0.028), and the GLMM for total weight agreed (Treatment × Plant × Variety, p = 0.004). For height, the interaction disappeared on the log scale (p = 0.15): the genotypes lost different numbers of centimetres but similar proportions of their height. Whether genotypes "differ in susceptibility" therefore depends on whether effects are judged in absolute or relative terms.
+H3. The effect of inoculation differs among genotypes (supported). The Treatment × Variety interaction was significant for total weight, root weight and discoloration (p \< 0.001) and for final height (p = 0.028), and the GLMM for total weight agreed (Treatment × Plant × Variety, p = 0.004). For height, the interaction disappeared on the log scale (p = 0.15): the genotypes lost different numbers of centimetres but similar proportions of their height. Whether genotypes "differ in susceptibility" therefore depends on whether effects are judged in absolute or relative terms.
 
-**H4. Celery is more affected than parsley (not supported for growth, supported for discoloration).** Relative to their own controls, inoculated celery kept 23% (C26) and 13% (C42) of total weight, while parsley kept 4% (Italian) and 0.5% (Curly). By this measure parsley, especially Curly, was the most affected. Measured in grams the ranking reverses, with C42 losing the most (48 g), but only because it is the largest plant. For discoloration the hypothesis holds: inoculated celery reached 78%, far more than Italian parsley (17%, p \< 0.001), while Curly (57%) was split between plants with mild discoloration and dead plants at 100%, so its comparison with celery was inconclusive (Tukey p = 0.015, Wilcoxon p = 0.23 with celery pooled). The two celery cultivars did not differ (77.7% vs 78.4%, p = 0.92), although differences smaller than about 20 percentage points could not have been reliably detected. The principal component analysis summarised this contrast: the first axis (76% of the variation) represented plant size and the second (16%) discoloration, with inoculated celery on the high-discoloration side and inoculated parsley on the low-growth side. Celery and parsley therefore respond to KX31 differently, not just to different degrees, and rating disease by discoloration alone would underestimate it in parsley.
+H4. Celery is more affected than parsley (not supported for growth, supported for discoloration). Relative to their own controls, inoculated celery kept 23% (C26) and 13% (C42) of total weight, while parsley kept 4% (Italian) and 0.5% (Curly). By this measure parsley, especially Curly, was the most affected. Measured in grams the ranking reverses, with C42 losing the most (48 g), but only because it is the largest plant. For discoloration the hypothesis holds: inoculated celery reached 78%, far more than Italian parsley (17%, p \< 0.001), while Curly (57%) was split between plants with mild discoloration and dead plants at 100%, so its comparison with celery was inconclusive (Tukey p = 0.015, Wilcoxon p = 0.23 with celery pooled). The two celery cultivars did not differ (77.7% vs 78.4%, p = 0.92), although differences smaller than about 20 percentage points could not have been reliably detected. The principal component analysis summarised this contrast: the first axis (76% of the variation) represented plant size and the second (16%) discoloration, with inoculated celery on the high-discoloration side and inoculated parsley on the low-growth side. Celery and parsley therefore respond to KX31 differently, not just to different degrees, and rating disease by discoloration alone would underestimate it in parsley.
 
-**H6. Higher discoloration goes with lower weight (partly supported).** Across all plants, discoloration and total weight were negatively correlated (Spearman ρ = −0.61), but this mostly reflects the treatment: controls are large and free of symptoms, inoculated plants small and discolored. Among inoculated plants pooled over genotypes the correlation vanished (ρ = −0.04), yet within each genotype it was negative for C26 (ρ = −0.47), C42 (−0.56) and Curly (−0.42; all p \< 0.05) and absent in Italian (0.13, p = 0.55). The pooled value hides the within-genotype relation because celery plants are both larger and more discolored than parsley plants, an example of Simpson's paradox. Within a susceptible genotype, more severe vascular colonization therefore goes with less growth.
+H6. Higher discoloration goes with lower weight (partly supported). Across all plants, discoloration and total weight were negatively correlated (Spearman ρ = −0.61), but this mostly reflects the treatment: controls are large and free of symptoms, inoculated plants small and discolored. Among inoculated plants pooled over genotypes the correlation vanished (ρ = −0.04), yet within each genotype it was negative for C26 (ρ = −0.47), C42 (−0.56) and Curly (−0.42; all p \< 0.05) and absent in Italian (0.13, p = 0.55). The pooled value hides the within-genotype relation because celery plants are both larger and more discolored than parsley plants, an example of Simpson's paradox. Within a susceptible genotype, more severe vascular colonization therefore goes with less growth.
 
-**What the comparison of statistical approaches showed.** Our working hypothesis was that simple analyses would reach the same conclusions as the GLMMs. For the direction of the effects this held: every approach (t-test, one- and two-way ANOVA, log-transformed ANOVA, Wilcoxon and Kruskal-Wallis tests, and the GLMMs) found that inoculation reduced growth in all genotypes. It did not hold for the size of the effects and the ranking of genotypes, which depend on the scale. The ANOVAs also violated their assumptions for every response: residuals were not normal and group variances differed up to 49-fold, mainly because dead plants are recorded as zero and discoloration is capped at 100%. A log transformation evened out the variances but made the residuals less normal, because the zeros stay as a separate cluster; analysing survivors only met the assumptions for root weight but excluded almost all inoculated Curly plants. The underlying issue is that survival and growth are two different processes mixed in one variable, which is what the GLMMs model directly (Tweedie and zero-inflated distributions, with block as a random effect). The simple tests remain useful as a transparent check that the GLMM conclusions are not an artefact of a complex model.
+What the comparison of statistical approaches showed. Our working hypothesis was that simple analyses would reach the same conclusions as the GLMMs. For the direction of the effects this held: every approach (t-test, one- and two-way ANOVA, log-transformed ANOVA, Wilcoxon and Kruskal-Wallis tests, and the GLMMs) found that inoculation reduced growth in all genotypes. It did not hold for the size of the effects and the ranking of genotypes, which depend on the scale. The ANOVAs also violated their assumptions for every response: residuals were not normal and group variances differed up to 49-fold, mainly because dead plants are recorded as zero and discoloration is capped at 100%. A log transformation evened out the variances but made the residuals less normal, because the zeros stay as a separate cluster; analysing survivors only met the assumptions for root weight but excluded almost all inoculated Curly plants. The underlying issue is that survival and growth are two different processes mixed in one variable, which is what the GLMMs model directly (Tweedie and zero-inflated distributions, with block as a random effect). The simple tests remain useful as a transparent check that the GLMM conclusions are not an artefact of a complex model.
 
-**Limitations.** The study used one isolate in one greenhouse experiment with 26 plants per group, so mortality comparisons in particular have low power. Temperature affects the severity of Fusarium wilt of celery [@kaur2022], so severity in the field may differ from greenhouse conditions. Discoloration was scored visually as a percentage bounded at 0 and 100%. Plants R7 and R11 were not weighed in any group, and 13 inoculated plants were recorded with a height above zero but a weight of zero, which affects how "dead" is defined. Finally, in the GLMM the plotted discoloration estimates are lower than the observed means (e.g. Curly 26% vs 57%), so those model estimates should be interpreted with care.
+Limitations. The study used one isolate in one greenhouse experiment with 26 plants per group, so mortality comparisons in particular have low power. Temperature affects the severity of Fusarium wilt of celery [@kaur2022], so severity in the field may differ from greenhouse conditions. Discoloration was scored visually as a percentage bounded at 0 and 100%. Plants R7 and R11 were not weighed in any group, and 13 inoculated plants were recorded with a height above zero but a weight of zero, which affects how "dead" is defined. Finally, in the GLMM the plotted discoloration estimates are lower than the observed means (e.g. Curly 26% vs 57%), so those model estimates should be interpreted with care.
 
-**Implications and future work.** Neither celery cultivar showed useful resistance, which is relevant given the recent spread of *F. oxysporum* f. sp. *apii* in Florida celery production [@ferreirajr2024; @ferreira2024edis] and the challenges reported in California [@epstein2022]. The severe damage on parsley shows that this pathogen should also be considered in parsley. Future work could test more isolates and cultivars, repeat the experiment under field conditions, and analyse survival and the growth of survivors as separate responses.
+Implications and future work. Neither celery cultivar showed useful resistance, which is relevant given the recent spread of *F. oxysporum* f. sp. *apii* in Florida celery production [@ferreirajr2024; @ferreira2024edis] and the challenges reported in California [@epstein2022]. The severe damage on parsley shows that this pathogen should also be considered in parsley. Future work could test more isolates and cultivars, repeat the experiment under field conditions, and analyse survival and the growth of survivors as separate responses.
 
-# 8.  Conclusions.
+# 10 Conclusions
 
-# 9.  References
+# 11 References
 
 Epstein, L., Kaur, S., Chang, P., Carrasquilla-Garcia, N., Guiyun, L., Cook, D., Subbarao, K., & O’Donnell, K. (2017). Races of the Celery Pathogen Fusarium oxysporum f. Sp. Apii Are Polyphyletic. Phytopathology, 107(4). <https://doi.org/10.1094/PHYTO-04-16-0174-R>
 
