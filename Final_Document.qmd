@@ -5,9 +5,9 @@ editor: visual
 bibliography: references.bib
 ---
 
-1.  Title: "Susceptibility of celery and parsley cultivars to *Fusarium oxysporum* f. sp. *apii* under greenhouse conditions"
+# 1.  Title: "Susceptibility of celery and parsley cultivars to *Fusarium oxysporum* f. sp. *apii* under greenhouse conditions"
 
-2.  Team members names:
+# 2.  Team members names:
 
 - Lajanda Blake
 - Malea Hilschert
@@ -15,17 +15,19 @@ bibliography: references.bib
 - Riley White
 - Tarciso A Ferreira Jr
 
-3.  Introduction. Why your project is interesting? and What is known already about it? Most citations should be done in the introduction.
+# 3.  Introduction. 
+##Why your project is interesting? and What is known already about it? Most citations should be done in the introduction.
 
 Fusarium oxysporum is a vascular pathogen that infects the roots, colonizes the plant asymptomatically, and eventually causes above ground symptoms such as wilting, chlorosis, and necrosis. (Ma et al., 2013) F. oxysporum f. sp. apii (Foa) is the causal agent fusarium wilt in celery and consists of several different races of the pathogen with varying levels of pathogenicity. Races 2 and 4 are the most damaging to celery, with race 2 previously being the most problematic but is currently controlled through resistant varieties (Lee et al., 2025) and race 4 having emerged more recently in 2013 and facing no available resistance in celery fields. (Epstein et al., 2017) Race 4 causes similar water soaked lesions and vascular discoloration as other races of the pathogen, but is characterized by more severe symptoms that can even travel even into the petioles of celery plants. (Ferreira Junior et al., 2024) In the spring of 2022, Fusarium oxysporum f. sp. apii caused high rates of incidence (as high as 100%) in Floridian fields examined by Ferreira et al. (2024), causing yield losses as high as 100%. As such, in the United States, where the disease is most prevalent, this pathogen remains as one of the primary considerations when breeding for celery. (Singh et al., 2025) The paper by Ferreira Junior et al. (2024) which we will be replicating sought to characterize race 4 of F. oxysporum f. sp. apii (Foa) and determine its pathogenicity on celery and parsley.
 
-3.  Objectives and hypotheses.
+#4.  Objectives and hypotheses.
 
 Objective: To evaluate the virulence of *F. oxysporum* f. sp. *apii* isolate KX31 on celery and parsley, and to compare the susceptibility of two celery cultivars and two parsley varieties.
 
 Hypotheses: Our hypotheses is that even if we dont do the the GLMM analyses we should still get the same results.
 
-5.  Methods. Explain the origin and structure of your data. What have you done? And what did you use to do it? Step by step, so anyone could do it again by reading this part.
+#5.  Methods. 
+##Explain the origin and structure of your data. What have you done? And what did you use to do it? Step by step, so anyone could do it again by reading this part.
 
 by Marta and Malea
 
@@ -147,9 +149,10 @@ To see how the response variables relate to each other and which of them best se
 
 3.  Linear discriminant analysis (LDA): lda() from MASS on the standardized variables, with the 8 variety × treatment groups as classes. We report the proportion of between-group separation explained by each discriminant function and the standardized coefficients of LD1 and LD2. Classification accuracy was estimated by leave-one-out cross-validation (CV = TRUE) and compared with chance level (1/8 = 0.125). Because LDA assumes multivariate normality and equal group covariances, which these data do not meet, it was used descriptively.
 
-4.  Results. Figures and tables with captions and description of what do they mean. Never include citations in this part. This is only your work.
+# 4.  Results. 
+##Figures and tables with captions and description of what do they mean. Never include citations in this part. This is only your work.
 
-5.  Discussion.
+# 5.  Discussion.
 
 *Draft: Tarciso. Numbers come from `scripts/02`–`05`, `QuartoLAj_revised.qmd` and `scripts/GLMM_paper_analysis.R`.*
 
@@ -171,8 +174,9 @@ To see how the response variables relate to each other and which of them best se
 
 **Implications and future work.** Neither celery cultivar showed useful resistance, which is relevant given the recent spread of *F. oxysporum* f. sp. *apii* in Florida celery production [@ferreirajr2024; @ferreira2024edis] and the challenges reported in California [@epstein2022]. The severe damage on parsley shows that this pathogen should also be considered in parsley. Future work could test more isolates and cultivars, repeat the experiment under field conditions, and analyse survival and the growth of survivors as separate responses.
 
-8.  Conclusions.
-9.  References
+# 8.  Conclusions.
+
+# 9.  References
 
 Epstein, L., Kaur, S., Chang, P., Carrasquilla-Garcia, N., Guiyun, L., Cook, D., Subbarao, K., & O’Donnell, K. (2017). Races of the Celery Pathogen Fusarium oxysporum f. Sp. Apii Are Polyphyletic. Phytopathology, 107(4). <https://doi.org/10.1094/PHYTO-04-16-0174-R>
 
