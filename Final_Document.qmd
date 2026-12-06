@@ -43,7 +43,6 @@ This gives 8 variety × treatment groups of 26 plants each (6 plants in blocks 1
 
 | Variable | Unit | Column name in data file |
 |------------------------|------------------------|------------------------|
-| Plant height at 41 days after inoculation (dai) | cm | `height_41dai_cm` |
 | Final plant height (51 dai) | cm | `height_final_cm` |
 | Total fresh weight (51 dai) | g | `total_weight_g` |
 | Root fresh weight (51 dai) | g | `root_weight_g` |
@@ -61,7 +60,7 @@ All analyses were performed in R v4.2.2 with the *glmmTMB* package, a GLMM (Gene
 
 Vascular discoloration, converted to a proportion, was modeled with an ordered beta distribution and a logit link. This distribution handles values bounded between 0 and 1, including exact 0 % and 100 % observations.
 
-Plant height (at 41 and 51 dai), total weight and root weight were modeled with a Tweedie distribution and a log link, which suits positive continuous data with many zeros from dead plants. In these models the dispersion parameter was allowed to differ between treatments (and cultivars) to account for the larger variability of inoculated plants. Model fit was checked with simulated quantile residuals (*DHARMa* package). Joint F tests were used to assess fixed effects and their interactions.
+Plant height (at 51 dai), total weight and root weight were modeled with a Tweedie distribution and a log link, which suits positive continuous data with many zeros from dead plants. In these models the dispersion parameter was allowed to differ between treatments (and cultivars) to account for the larger variability of inoculated plants. Model fit was checked with simulated quantile residuals (*DHARMa* package). Joint F tests were used to assess fixed effects and their interactions.
 
 Control and inoculated plants were then compared within each cultivar using estimated marginal means (*emmeans* package), with significance set at P \< 0.05. When all observations in a group had the same value (e.g. 0 % discoloration in C42 controls), quasi-complete separation prevented reliable estimation, and those comparisons were flagged as "qc".
 
@@ -139,7 +138,7 @@ Almost all control plants had 0% discoloration (all C42 controls were 0%), so a 
 
 ## 7.7 Multivariate analysis: correlation, PCA and LDA
 
-To see how the response variables relate to each other and which of them best separate the groups, we used five variables: height at 41 dai, final height, total weight, root weight and discoloration (script 04_multivariate.R). Only plants with values for all five were included (183 of 208 plants; 20–24 per group).
+To see how the response variables relate to each other and which of them best separate the groups, we used four variables: final height, total weight, root weight and discoloration (script 04_multivariate.R). Only plants with values for all five were included (183 of 208 plants; 20–24 per group).
 
 1.  Correlation: Spearman rank correlations between all pairs of variables (cor(..., method = "spearman")), chosen because the variables were not normal and contained many zeros. Correlations were calculated for all plants and separately for inoculated plants only, because across all plants much of the correlation is caused by the treatment itself. Pairwise scatterplots were inspected, and significance was tested with cor.test where needed.
 
