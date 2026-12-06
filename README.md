@@ -4,6 +4,13 @@ Susceptibility of celery and parsley cultivars to *Fusarium oxysporum* f. sp. *a
 (isolate KX31) under greenhouse conditions. Data from Ferreira Junior et al. 2024,
 *Plant Disease*.
 
+## Document to render
+
+**`Preliminary-results.qmd`** is the project report. It renders to HTML on its own: it
+needs only `references.bib` and the figures in `results/figures/`, which are in the
+repository. The `.qmd` files listed below as working files are individual drafts and
+are not meant to be rendered.
+
 ## Group
 
 | Group member                | GitHub user name |
@@ -34,9 +41,11 @@ scripts/
   GLMM_original_Simon_2024-04-11.R   Simon's script as received (reference only, does not run as is)
 results/                     tables and figures from GLMM_paper_analysis.R
 results/figures/             figures from 05_figures.R
-Final_Document.qmd           final report (uses references.bib)
+Preliminary-results.qmd      the report to render (uses references.bib and results/figures/)
 QuartoLAj_revised.qmd        Lajanda's analysis, revised: Treatment x Variety ANOVA with assumption checks
-Project_proposal.qmd, Quarto<Name>.qmd   proposal and individual working files
+Project_proposal.qmd         project proposal (earlier task)
+QuartoLAj.qmd, QuartoMalea.qmd, QuartoMarta.qmd, QuartoRiley.qmd
+                             individual working files (drafts, not part of the report)
 ```
 
 **Final assessment only:** all analyses use the final assessment. The
