@@ -49,3 +49,4 @@ data.frame(variety = names(p_raw),
 #   significant in Curly, C42 and C26 and borderline in Italian parsley, where
 #   only 4 of 24 inoculated plants died. Curly lost the most plants (54%), and
 #   also 3 of its 26 controls died.
+
